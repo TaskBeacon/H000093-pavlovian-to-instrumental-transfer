@@ -1,0 +1,147 @@
+subinfo_fields:
+  - name: subject_id
+    type: int
+    constraints: {min: 101, max: 999, digits: 3}
+subinfo_mapping:
+  subject_id: 参与者编号
+  Participant Information: 参与者信息
+  registration_failed: 登记失败
+  registration_successful: 登记成功
+  invalid_input: "输入无效：{field}"
+window:
+  size: [1280, 800]
+  units: deg
+  screen: 0
+  bg_color: white
+  fullscreen: false
+  monitor_width_cm: 35.5
+  monitor_distance_cm: 57
+task:
+  task_name: Pavlovian-to-Instrumental Transfer
+  variant: approach-withdrawal-pit
+  save_path: ./outputs/web
+  language: Chinese
+  voice_enabled: false
+  input_mode: keyboard
+  total_blocks: 2
+  total_trials: 480
+  trial_per_block: 240
+  conditions: [instrumental_approach, pavlovian_approach, transfer_approach, instrumental_withdrawal, pavlovian_withdrawal, transfer_withdrawal]
+  key_list: [space, f, j]
+  go_key: space
+  query_keys: [f, j]
+  seed_mode: same_within_sub
+  delta: 0.0
+  random_seed: 93093
+  macro_blocks: [approach, withdrawal]
+  phase_order: [instrumental, pavlovian, transfer]
+  instrumental_repetitions: 10
+  pavlovian_repetitions: 20
+  pavlovian_query_every: 5
+  transfer_repetitions: 2
+  instrumental_feedback_mode: deterministic
+  instrumental_reward: 20
+  instrumental_punishment: -20
+  pavlovian_values: [100, 10, 0, -10, -100]
+  cue_patterns:
+    cue_a: "◆  ◇  ◆\n◇  ◆  ◇\n◆  ◇  ◆"
+    cue_b: "●  ○  ●\n○  ●  ○\n●  ○  ●"
+    cue_c: "▲  △  ▲\n△  ▲  △\n▲  △  ▲"
+    cue_d: "■  □  ■\n□  ■  □\n■  □  ■"
+    cue_e: "✦  ✧  ✦\n✧  ✦  ✧\n✦  ✧  ✦"
+  cue_tones:
+    cue_a: tone_1
+    cue_b: tone_2
+    cue_c: tone_3
+    cue_d: tone_4
+    cue_e: tone_5
+  mushroom_ids: [m01, m02, m03, m04, m05, m06, m07, m08, m09, m10, m11, m12]
+timing:
+  action_window: 1.5
+  pavlovian_cue_duration: 1.0
+  outcome_duration: 1.5
+  query_window: 2.5
+  iti_duration: 0.5
+stimuli:
+  instruction:
+    type: text
+    font: SimHei
+    text: |
+      这项任务研究背景线索如何影响蘑菇分类选择。
+
+      每个大阶段包含三部分：
+      1. 通过反馈学习收集或丢弃哪些蘑菇；
+      2. 观察图案与声音所预示的分数；
+      3. 在这些背景线索下继续蘑菇选择，但不再显示结果。
+
+      请根据当前阶段说明作答。按空格键开始。
+    color: black
+    height: 0.62
+    wrapWidth: 25
+    pos: [0, 0]
+  instrumental_approach_instruction: {type: text, font: SimHei, text: "收集学习\n\n蘑菇出现后：按空格键表示收集；不按键表示留下。\n您有 1.5 秒作答，随后会看到正确或错误反馈。\n\n按空格键继续。", color: black, height: 0.62, wrapWidth: 24, pos: [0, 0]}
+  pavlovian_approach_instruction: {type: text, font: SimHei, text: "线索学习\n\n请观察每种图案与声音之后出现的分数。\n间或会出现两个图案：按 F 选左侧，按 J 选右侧，选择分数更高的一个。\n\n按空格键继续。", color: black, height: 0.60, wrapWidth: 24, pos: [0, 0]}
+  transfer_approach_instruction: {type: text, font: SimHei, text: "收集测试\n\n继续按原规则决定是否收集蘑菇。背景图案与声音现在会同时出现。\n本阶段不显示反馈，但您的选择仍会被记录并计分。\n\n按空格键继续。", color: black, height: 0.60, wrapWidth: 24, pos: [0, 0]}
+  instrumental_withdrawal_instruction: {type: text, font: SimHei, text: "丢弃学习\n\n蘑菇出现后：按空格键表示丢弃；不按键表示保留。\n您有 1.5 秒作答，随后会看到正确或错误反馈。\n\n按空格键继续。", color: black, height: 0.62, wrapWidth: 24, pos: [0, 0]}
+  pavlovian_withdrawal_instruction: {type: text, font: SimHei, text: "线索学习\n\n请观察每种图案与声音之后出现的分数。\n间或会出现两个图案：按 F 选左侧，按 J 选右侧，选择分数更高的一个。\n\n按空格键继续。", color: black, height: 0.60, wrapWidth: 24, pos: [0, 0]}
+  transfer_withdrawal_instruction: {type: text, font: SimHei, text: "丢弃测试\n\n继续按原规则决定是否丢弃蘑菇。背景图案与声音现在会同时出现。\n本阶段不显示反馈，但您的选择仍会被记录并计分。\n\n按空格键继续。", color: black, height: 0.60, wrapWidth: 24, pos: [0, 0]}
+  macro_break: {type: text, font: SimHei, text: "这一部分已完成。\n\n请稍作休息；准备好后按空格键继续下一部分。", color: black, height: 0.66, wrapWidth: 22, pos: [0, 0]}
+  approach_heading: {type: text, font: SimHei, text: "是否收集这朵蘑菇？", color: "#102A43", height: 0.70, wrapWidth: 20, pos: [0, 5.4]}
+  withdrawal_heading: {type: text, font: SimHei, text: "是否把这朵蘑菇丢到右侧？", color: "#102A43", height: 0.70, wrapWidth: 22, pos: [0, 5.4]}
+  approach_frame: {type: rect, width: 5.2, height: 6.2, fillColor: null, lineColor: "#1D4ED8", lineWidth: 5, pos: [-4, 0]}
+  withdrawal_frame: {type: rect, width: 5.2, height: 6.2, fillColor: null, lineColor: "#1D4ED8", lineWidth: 5, pos: [4, 0]}
+  discard_label: {type: text, font: SimHei, text: "丢弃区", color: "#1D4ED8", height: 0.62, wrapWidth: 5, pos: [4, 0]}
+  cue_center: {type: textbox, font: SimHei, text: "{pattern}", color: "#27364A", fillColor: "#EEF2F7", borderColor: "#64748B", borderWidth: 3, size: [22, 14], letterHeight: 1.15, alignment: center, pos: [0, 0]}
+  cue_left: {type: textbox, font: SimHei, text: "{pattern}", color: "#27364A", fillColor: "#EEF2F7", borderColor: "#64748B", borderWidth: 3, size: [8, 8], letterHeight: 0.70, alignment: center, pos: [-5, 0.8]}
+  cue_right: {type: textbox, font: SimHei, text: "{pattern}", color: "#27364A", fillColor: "#EEF2F7", borderColor: "#64748B", borderWidth: 3, size: [8, 8], letterHeight: 0.70, alignment: center, pos: [5, 0.8]}
+  query_prompt: {type: text, font: SimHei, text: "哪一个图案预示的分数更高？\nF = 左侧        J = 右侧", color: black, height: 0.62, wrapWidth: 22, pos: [0, -5.2]}
+  outcome_gain: {type: textbox, font: SimHei, text: "+{points} 分", color: "#176B3A", fillColor: "#EAF8EF", borderColor: "#2E8B57", borderWidth: 3, size: [8, 3], letterHeight: 1.0, alignment: center, pos: [0, 0]}
+  outcome_zero: {type: textbox, font: SimHei, text: "0 分", color: "#374151", fillColor: "#F3F4F6", borderColor: "#6B7280", borderWidth: 3, size: [8, 3], letterHeight: 1.0, alignment: center, pos: [0, 0]}
+  outcome_loss: {type: textbox, font: SimHei, text: "−{points} 分", color: "#A61B1B", fillColor: "#FDECEC", borderColor: "#C62828", borderWidth: 3, size: [8, 3], letterHeight: 1.0, alignment: center, pos: [0, 0]}
+  feedback_correct: {type: textbox, font: SimHei, text: "正确\n+20 分", color: "#176B3A", fillColor: "#EAF8EF", borderColor: "#2E8B57", borderWidth: 3, size: [8, 3.5], letterHeight: 0.9, alignment: center, pos: [0, 0]}
+  feedback_wrong: {type: textbox, font: SimHei, text: "错误\n−20 分", color: "#A61B1B", fillColor: "#FDECEC", borderColor: "#C62828", borderWidth: 3, size: [8, 3.5], letterHeight: 0.9, alignment: center, pos: [0, 0]}
+  fixation: {type: text, font: SimHei, text: "+", color: "#4B5563", height: 0.65, pos: [0, 0]}
+  good_bye: {type: text, font: SimHei, text: "任务完成\n\n工具性学习正确率：{instrumental_accuracy}\n线索判断正确率：{query_accuracy}\n收集测试平均 Go 率：{approach_go_rate}\n丢弃测试平均 Go 率：{withdrawal_go_rate}\n\n按空格键退出。", color: black, height: 0.62, wrapWidth: 24, pos: [0, 0]}
+  m01: {type: textbox, font: Arial, text: "●\n▮", color: "#C62828", fillColor: null, borderColor: null, borderWidth: 0, size: [4, 5], letterHeight: 1.55, alignment: center, pos: [-4, 0]}
+  m02: {type: textbox, font: Arial, text: "●\n▮", color: "#7B1FA2", fillColor: null, borderColor: null, borderWidth: 0, size: [4, 5], letterHeight: 1.55, alignment: center, pos: [-4, 0]}
+  m03: {type: textbox, font: Arial, text: "●\n▮", color: "#1565C0", fillColor: null, borderColor: null, borderWidth: 0, size: [4, 5], letterHeight: 1.55, alignment: center, pos: [-4, 0]}
+  m04: {type: textbox, font: Arial, text: "●\n▮", color: "#00897B", fillColor: null, borderColor: null, borderWidth: 0, size: [4, 5], letterHeight: 1.55, alignment: center, pos: [-4, 0]}
+  m05: {type: textbox, font: Arial, text: "●\n▮", color: "#558B2F", fillColor: null, borderColor: null, borderWidth: 0, size: [4, 5], letterHeight: 1.55, alignment: center, pos: [-4, 0]}
+  m06: {type: textbox, font: Arial, text: "●\n▮", color: "#EF6C00", fillColor: null, borderColor: null, borderWidth: 0, size: [4, 5], letterHeight: 1.55, alignment: center, pos: [-4, 0]}
+  m07: {type: textbox, font: Arial, text: "●\n▮", color: "#AD1457", fillColor: null, borderColor: null, borderWidth: 0, size: [4, 5], letterHeight: 1.55, alignment: center, pos: [-4, 0]}
+  m08: {type: textbox, font: Arial, text: "●\n▮", color: "#4527A0", fillColor: null, borderColor: null, borderWidth: 0, size: [4, 5], letterHeight: 1.55, alignment: center, pos: [-4, 0]}
+  m09: {type: textbox, font: Arial, text: "●\n▮", color: "#0277BD", fillColor: null, borderColor: null, borderWidth: 0, size: [4, 5], letterHeight: 1.55, alignment: center, pos: [-4, 0]}
+  m10: {type: textbox, font: Arial, text: "●\n▮", color: "#00695C", fillColor: null, borderColor: null, borderWidth: 0, size: [4, 5], letterHeight: 1.55, alignment: center, pos: [-4, 0]}
+  m11: {type: textbox, font: Arial, text: "●\n▮", color: "#6D4C41", fillColor: null, borderColor: null, borderWidth: 0, size: [4, 5], letterHeight: 1.55, alignment: center, pos: [-4, 0]}
+  m12: {type: textbox, font: Arial, text: "●\n▮", color: "#455A64", fillColor: null, borderColor: null, borderWidth: 0, size: [4, 5], letterHeight: 1.55, alignment: center, pos: [-4, 0]}
+  tone_1: {type: sound, file: ./assets/tone_1_262hz.wav}
+  tone_2: {type: sound, file: ./assets/tone_2_330hz.wav}
+  tone_3: {type: sound, file: ./assets/tone_3_392hz.wav}
+  tone_4: {type: sound, file: ./assets/tone_4_523hz.wav}
+  tone_5: {type: sound, file: ./assets/tone_5_659hz.wav}
+triggers:
+  map:
+    experiment_start: 1
+    block_start: 10
+    instrumental_action: 20
+    transfer_action: 21
+    go_response: 30
+    nogo_response: 31
+    feedback_correct: 40
+    feedback_wrong: 41
+    pavlovian_cue: 50
+    pavlovian_outcome_pos100: 51
+    pavlovian_outcome_pos10: 52
+    pavlovian_outcome_zero: 53
+    pavlovian_outcome_neg10: 54
+    pavlovian_outcome_neg100: 55
+    pavlovian_query: 60
+    query_left: 61
+    query_right: 62
+    query_timeout: 63
+    iti: 80
+    experiment_end: 98
+    block_end: 99
+  driver: {type: browser_event}
+  policy: {strict: false}
+  timing: {post_delay_s: 0.001}

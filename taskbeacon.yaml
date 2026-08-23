@@ -1,0 +1,16 @@
+id: H000093
+slug: pavlovian-to-instrumental-transfer
+title: Pavlovian-to-Instrumental Transfer
+acquisition: behavior
+variant: html
+cognitive_domain: [associative-learning, reward-processing, motivational-control]
+maturity: draft
+version: {release_tag: v0.1.0}
+contracts: {taps: v0.2.0}
+runtime: {profile: web}
+evidence:
+  - https://doi.org/10.1371/journal.pcbi.1002028
+  - https://doi.org/10.1523/JNEUROSCI.4028-07.2008
+  - https://doi.org/10.1162/jocn_a_00425
+  - https://doi.org/10.1016/j.neubiorev.2016.09.020
+maintainer: [TaskBeacon]
