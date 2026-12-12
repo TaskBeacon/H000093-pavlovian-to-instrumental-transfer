@@ -4,7 +4,7 @@
 
 `T000093-pavlovian-to-instrumental-transfer` is canonical. The web version is a browser-native re-authoring of its stable `taskbeacon.yaml`, `main.py`, `config/config.yaml`, `src/run_trial.py`, and `src/utils.py`.
 
-## Alignment Matrix
+## Formal protocol alignment
 
 | Contract | Python canonical | Web port | Status |
 |---|---|---|---|
@@ -29,10 +29,12 @@
 
 ## Intentional Web-Only Differences
 
+- Demo mode uses the desktop diagnostic count of 44. Formal mode retains 480 rows.
+
 - Serial trigger transport is replaced by the shared runner's `browser_event` driver.
 - Registration, fullscreen, cursor behavior, force quit, and CSV export are owned by `psyflow-web`.
 - PsychoPy `TextBox2` stimuli are rendered through the shared web StimBank primitives; participant-facing text, layout intent, and contingency semantics remain config-first.
-- No preview reductions are used: block count, trial count, balance, timing, and scoring remain canonical.
+- The 44-row demonstration retains all stages, action contingencies and cue values.
 
 ## Data Contract
 
@@ -40,13 +42,7 @@ Each reduced task row retains `condition_id`, `stage`, `macro_block`, `trial_kin
 
 ## Validation
 
-- Task-local TypeScript compilation: PASS (`tsc --noEmit`).
-- TAPS web contract validation v0.2.0: PASS (5 checks, 0 warnings, 0 failures).
-- Shared manifest: PASS; H000093 is discovered with the canonical slug, title, repository URL, and run URL.
-- Shared production build: PASS; Vite compiled the H000093 source, config, and five WAV cues into the production bundle.
-- Shared count guard: PASS for H000093 (`total_blocks`, `total_trials`, and `trial_per_block` equal T000093).
-- Browser execution: PASS for catalog selection, participant registration, Chinese instructions, go response/feedback, no-go timeout, complete instrumental/Pavlovian/query/transfer coverage, reduced-row semantics, and CSV export. The isolated Playwright gate used network-only preview reductions and asserted 92 mechanism-complete rows (12 instrumental, 10 query, 60 transfer), both `go` and `nogo`, and the filename `H000093-pavlovian-to-instrumental-transfer_reduced.csv`.
-- Repository-wide authoring guard: H000093's no-direct-jsPsych and count checks pass. Two aggregate identity/source-contract cases are presently interrupted by a separately incomplete `H000090-retrieval-induced-forgetting` folder missing its `taskbeacon.yaml`; this is outside H000093.
+tests/pit.test.ts checks the 480-row plan against the Python sequence digest for participant 101, the first five exposures, query-pair balance, the short transfer grid and missing-query scoring. The web entry point resolves each of the 12 PNGs and 5 WAVs as a static bundle asset. Browser verification of this revision uses the built-in 44-row demo. These checks cannot establish physical audiovisual synchrony or participant recognition.
 
 ## Integration
 

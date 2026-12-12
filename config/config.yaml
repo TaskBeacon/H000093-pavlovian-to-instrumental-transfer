@@ -88,9 +88,9 @@ stimuli:
   macro_break: {type: text, font: SimHei, text: "这一部分已完成。\n\n请稍作休息；准备好后按空格键继续下一部分。", color: black, height: 0.66, wrapWidth: 22, pos: [0, 0]}
   approach_heading: {type: text, font: SimHei, text: "是否收集这朵蘑菇？", color: "#102A43", height: 0.70, wrapWidth: 20, pos: [0, 5.4]}
   withdrawal_heading: {type: text, font: SimHei, text: "是否把这朵蘑菇丢到右侧？", color: "#102A43", height: 0.70, wrapWidth: 22, pos: [0, 5.4]}
-  approach_frame: {type: rect, width: 5.2, height: 6.2, fillColor: null, lineColor: "#1D4ED8", lineWidth: 5, pos: [-4, 0]}
-  withdrawal_frame: {type: rect, width: 5.2, height: 6.2, fillColor: null, lineColor: "#1D4ED8", lineWidth: 5, pos: [4, 0]}
-  discard_label: {type: text, font: SimHei, text: "丢弃区", color: "#1D4ED8", height: 0.62, wrapWidth: 5, pos: [4, 0]}
+  approach_frame: {type: rect, width: 5.2, height: 6.2, fillColor: null, lineColor: "#1D4ED8", lineWidth: 5, pos: [-5.5, 0]}
+  withdrawal_frame: {type: rect, width: 5.2, height: 6.2, fillColor: null, lineColor: "#1D4ED8", lineWidth: 5, pos: [5.5, 0]}
+  discard_label: {type: text, font: SimHei, text: "丢弃区", color: "#1D4ED8", height: 0.62, wrapWidth: 5, pos: [5.5, 0]}
   cue_center: {type: textbox, font: SimHei, text: "{pattern}", color: "#27364A", fillColor: "#EEF2F7", borderColor: "#64748B", borderWidth: 3, size: [22, 14], letterHeight: 1.15, alignment: center, pos: [0, 0]}
   cue_left: {type: textbox, font: SimHei, text: "{pattern}", color: "#27364A", fillColor: "#EEF2F7", borderColor: "#64748B", borderWidth: 3, size: [8, 8], letterHeight: 0.70, alignment: center, pos: [-5, 0.8]}
   cue_right: {type: textbox, font: SimHei, text: "{pattern}", color: "#27364A", fillColor: "#EEF2F7", borderColor: "#64748B", borderWidth: 3, size: [8, 8], letterHeight: 0.70, alignment: center, pos: [5, 0.8]}
@@ -98,22 +98,22 @@ stimuli:
   outcome_gain: {type: textbox, font: SimHei, text: "+{points} 分", color: "#176B3A", fillColor: "#EAF8EF", borderColor: "#2E8B57", borderWidth: 3, size: [8, 3], letterHeight: 1.0, alignment: center, pos: [0, 0]}
   outcome_zero: {type: textbox, font: SimHei, text: "0 分", color: "#374151", fillColor: "#F3F4F6", borderColor: "#6B7280", borderWidth: 3, size: [8, 3], letterHeight: 1.0, alignment: center, pos: [0, 0]}
   outcome_loss: {type: textbox, font: SimHei, text: "−{points} 分", color: "#A61B1B", fillColor: "#FDECEC", borderColor: "#C62828", borderWidth: 3, size: [8, 3], letterHeight: 1.0, alignment: center, pos: [0, 0]}
-  feedback_correct: {type: textbox, font: SimHei, text: "正确\n+20 分", color: "#176B3A", fillColor: "#EAF8EF", borderColor: "#2E8B57", borderWidth: 3, size: [8, 3.5], letterHeight: 0.9, alignment: center, pos: [0, 0]}
-  feedback_wrong: {type: textbox, font: SimHei, text: "错误\n−20 分", color: "#A61B1B", fillColor: "#FDECEC", borderColor: "#C62828", borderWidth: 3, size: [8, 3.5], letterHeight: 0.9, alignment: center, pos: [0, 0]}
+  feedback_correct: {type: textbox, font: SimHei, text: "正确\n{points} 分", color: "#176B3A", fillColor: "#EAF8EF", borderColor: "#2E8B57", borderWidth: 3, size: [8, 3.5], letterHeight: 0.9, alignment: center, pos: [0, 0]}
+  feedback_wrong: {type: textbox, font: SimHei, text: "错误\n{points} 分", color: "#A61B1B", fillColor: "#FDECEC", borderColor: "#C62828", borderWidth: 3, size: [8, 3.5], letterHeight: 0.9, alignment: center, pos: [0, 0]}
   fixation: {type: text, font: SimHei, text: "+", color: "#4B5563", height: 0.65, pos: [0, 0]}
-  good_bye: {type: text, font: SimHei, text: "任务完成\n\n工具性学习正确率：{instrumental_accuracy}\n线索判断正确率：{query_accuracy}\n收集测试平均 Go 率：{approach_go_rate}\n丢弃测试平均 Go 率：{withdrawal_go_rate}\n\n按空格键退出。", color: black, height: 0.62, wrapWidth: 24, pos: [0, 0]}
-  m01: {type: textbox, font: Arial, text: "●\n▮", color: "#C62828", fillColor: null, borderColor: null, borderWidth: 0, size: [4, 5], letterHeight: 1.55, alignment: center, pos: [-4, 0]}
-  m02: {type: textbox, font: Arial, text: "●\n▮", color: "#7B1FA2", fillColor: null, borderColor: null, borderWidth: 0, size: [4, 5], letterHeight: 1.55, alignment: center, pos: [-4, 0]}
-  m03: {type: textbox, font: Arial, text: "●\n▮", color: "#1565C0", fillColor: null, borderColor: null, borderWidth: 0, size: [4, 5], letterHeight: 1.55, alignment: center, pos: [-4, 0]}
-  m04: {type: textbox, font: Arial, text: "●\n▮", color: "#00897B", fillColor: null, borderColor: null, borderWidth: 0, size: [4, 5], letterHeight: 1.55, alignment: center, pos: [-4, 0]}
-  m05: {type: textbox, font: Arial, text: "●\n▮", color: "#558B2F", fillColor: null, borderColor: null, borderWidth: 0, size: [4, 5], letterHeight: 1.55, alignment: center, pos: [-4, 0]}
-  m06: {type: textbox, font: Arial, text: "●\n▮", color: "#EF6C00", fillColor: null, borderColor: null, borderWidth: 0, size: [4, 5], letterHeight: 1.55, alignment: center, pos: [-4, 0]}
-  m07: {type: textbox, font: Arial, text: "●\n▮", color: "#AD1457", fillColor: null, borderColor: null, borderWidth: 0, size: [4, 5], letterHeight: 1.55, alignment: center, pos: [-4, 0]}
-  m08: {type: textbox, font: Arial, text: "●\n▮", color: "#4527A0", fillColor: null, borderColor: null, borderWidth: 0, size: [4, 5], letterHeight: 1.55, alignment: center, pos: [-4, 0]}
-  m09: {type: textbox, font: Arial, text: "●\n▮", color: "#0277BD", fillColor: null, borderColor: null, borderWidth: 0, size: [4, 5], letterHeight: 1.55, alignment: center, pos: [-4, 0]}
-  m10: {type: textbox, font: Arial, text: "●\n▮", color: "#00695C", fillColor: null, borderColor: null, borderWidth: 0, size: [4, 5], letterHeight: 1.55, alignment: center, pos: [-4, 0]}
-  m11: {type: textbox, font: Arial, text: "●\n▮", color: "#6D4C41", fillColor: null, borderColor: null, borderWidth: 0, size: [4, 5], letterHeight: 1.55, alignment: center, pos: [-4, 0]}
-  m12: {type: textbox, font: Arial, text: "●\n▮", color: "#455A64", fillColor: null, borderColor: null, borderWidth: 0, size: [4, 5], letterHeight: 1.55, alignment: center, pos: [-4, 0]}
+  good_bye: {type: text, font: SimHei, text: "任务完成\n\n工具性学习正确率：{instrumental_accuracy}\n已答线索题正确率：{query_accuracy}（漏答 {query_missed} 题）\n收集测试平均 Go 率：{approach_go_rate}\n丢弃测试平均 Go 率：{withdrawal_go_rate}\n\n按空格键退出。", color: black, height: 0.62, wrapWidth: 24, pos: [0, 0]}
+  m01: {type: image, image: ./assets/m01.png, size: [4, 4], pos: [-5.5, 0]}
+  m02: {type: image, image: ./assets/m02.png, size: [4, 4], pos: [-5.5, 0]}
+  m03: {type: image, image: ./assets/m03.png, size: [4, 4], pos: [-5.5, 0]}
+  m04: {type: image, image: ./assets/m04.png, size: [4, 4], pos: [-5.5, 0]}
+  m05: {type: image, image: ./assets/m05.png, size: [4, 4], pos: [-5.5, 0]}
+  m06: {type: image, image: ./assets/m06.png, size: [4, 4], pos: [-5.5, 0]}
+  m07: {type: image, image: ./assets/m07.png, size: [4, 4], pos: [-5.5, 0]}
+  m08: {type: image, image: ./assets/m08.png, size: [4, 4], pos: [-5.5, 0]}
+  m09: {type: image, image: ./assets/m09.png, size: [4, 4], pos: [-5.5, 0]}
+  m10: {type: image, image: ./assets/m10.png, size: [4, 4], pos: [-5.5, 0]}
+  m11: {type: image, image: ./assets/m11.png, size: [4, 4], pos: [-5.5, 0]}
+  m12: {type: image, image: ./assets/m12.png, size: [4, 4], pos: [-5.5, 0]}
   tone_1: {type: sound, file: ./assets/tone_1_262hz.wav}
   tone_2: {type: sound, file: ./assets/tone_2_330hz.wav}
   tone_3: {type: sound, file: ./assets/tone_3_392hz.wav}

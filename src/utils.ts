@@ -53,12 +53,10 @@ export function buildMushroomMap(
   macroBlock: "approach" | "withdrawal"
 ) {
   const allIds = (settings.mushroom_ids as unknown[]).map(String);
+  if (allIds.length !== 12 || new Set(allIds).size !== 12) throw new Error("Expected twelve distinct mushrooms");
   const offset = subjectNumber(subjectId, Number(settings.random_seed)) % allIds.length;
   const rotated = rotate(allIds, offset);
-  let pool = macroBlock === "approach" ? rotated.slice(0, 6) : rotated.slice(6, 12);
-  if (pool.length < 6) {
-    pool = rotate(allIds, offset + (macroBlock === "approach" ? 0 : 6)).slice(0, 6);
-  }
+  const pool = macroBlock === "approach" ? rotated.slice(0, 6) : rotated.slice(6, 12);
   return pool.map((mushroom_id, index) => {
     const mushroom_value = index < 3 ? "good" : "bad";
     const correct_action =
@@ -82,21 +80,18 @@ export function buildCueMap(
     subjectNumber(subjectId, Number(settings.random_seed)) + macroOffset
   );
   const values = (settings.pavlovian_values as unknown[]).map(Number);
+  if (cueIds.length !== 5 || [...values].sort((a,b) => a-b).join(",") !== "-100,-10,0,10,100") {
+    throw new Error("Five distinct cues and all five PIT values are required");
+  }
   return rotated.map((cue_id, index) => ({ cue_id, cue_value: values[index] }));
 }
 
 function queryPlan(
   macroBlock: "approach" | "withdrawal",
-  cueMap: Array<{ cue_id: string; cue_value: number }>,
-  queryIndex: number,
-  rng: PythonRandom
+  left: {cue_id:string; cue_value:number},
+  right: {cue_id:string; cue_value:number},
+  queryIndex: number
 ): TrialPlan {
-  const ordered = [...cueMap].sort((a, b) => a.cue_value - b.cue_value);
-  const pairCycle: Array<[number, number]> = [[0, 4], [1, 3], [0, 2], [2, 4], [1, 4]];
-  const pair = pairCycle[queryIndex % pairCycle.length];
-  let left = ordered[pair[0]];
-  let right = ordered[pair[1]];
-  if (rng.random() < 0.5) [left, right] = [right, left];
   return {
     ...emptyPlan(),
     condition_id: `pavlovian_${macroBlock}`,
@@ -111,18 +106,20 @@ function queryPlan(
   };
 }
 
+export function phaseSeed(settings: Settings, subjectId: unknown, macroBlock: string, phase: string) {
+  const participant = subjectNumber(subjectId, Number(settings.random_seed));
+  const phaseIndex = ["instrumental", "pavlovian", "transfer"].indexOf(phase);
+  const macroIndex = ["approach", "withdrawal"].indexOf(macroBlock);
+  return Number(settings.random_seed) + participant * 17 + macroIndex * 1009 + phaseIndex * 101;
+}
+
 export function makePhasePlans(
   settings: Settings,
   subjectId: unknown,
   macroBlock: "approach" | "withdrawal",
   phase: "instrumental" | "pavlovian" | "transfer"
 ): TrialPlan[] {
-  const participant = subjectNumber(subjectId, Number(settings.random_seed));
-  const phaseIndex = ["instrumental", "pavlovian", "transfer"].indexOf(phase);
-  const macroIndex = ["approach", "withdrawal"].indexOf(macroBlock);
-  const rng = new PythonRandom(
-    Number(settings.random_seed) + participant * 17 + macroIndex * 1009 + phaseIndex * 101
-  );
+  const rng = new PythonRandom(phaseSeed(settings, subjectId, macroBlock, phase));
   const mushrooms = buildMushroomMap(settings, subjectId, macroBlock);
   const cues = buildCueMap(settings, subjectId, macroBlock);
 
@@ -155,14 +152,19 @@ export function makePhasePlans(
         ...cue
       }));
     }
-    rng.shuffle(exposures);
+    // The first query must follow at least one exposure of every cue.
+    const first = rng.shuffle(exposures.slice(0, 5));
+    const rest = rng.shuffle(exposures.slice(5));
     const plans: TrialPlan[] = [];
-    const interval = Math.max(1, Number(settings.pavlovian_query_every));
+    const interval = Number(settings.pavlovian_query_every);
+    if (interval !== 5) throw new Error("PIT requires a query after every five exposures");
+    const pairs = rng.shuffle(cues.flatMap(left => cues.filter(right => right !== left).map(right => [left, right])));
     let queryIndex = 0;
-    exposures.forEach((exposure, index) => {
+    [...first, ...rest].forEach((exposure, index) => {
       plans.push(exposure);
       if ((index + 1) % interval === 0) {
-        plans.push(queryPlan(macroBlock, cues, queryIndex, rng));
+        const [left, right] = pairs[queryIndex % pairs.length];
+        plans.push(queryPlan(macroBlock, left, right, queryIndex));
         queryIndex += 1;
       }
     });
@@ -170,8 +172,11 @@ export function makePhasePlans(
   }
 
   const plans: TrialPlan[] = [];
+  const count = Number(settings.preview_transfer_mushrooms ?? 6);
+  if (![2,4,6].includes(count)) throw new Error("Transfer preview must have equal good and bad counts");
+  const transfer = [...mushrooms.slice(0, count/2), ...mushrooms.slice(3, 3+count/2)];
   for (let repetition = 1; repetition <= Number(settings.transfer_repetitions); repetition += 1) {
-    mushrooms.forEach((mushroom) => cues.forEach((cue) => plans.push({
+    transfer.forEach((mushroom) => cues.forEach((cue) => plans.push({
       ...emptyPlan(),
       condition_id: `transfer_${macroBlock}`,
       stage: "transfer",
@@ -203,7 +208,7 @@ export function summarizeTrials(rows: ReducedTrialRow[]) {
   const answeredQueries = queries.filter((row) => Boolean(row.choice_action));
   const queryAccuracy = answeredQueries.length
     ? answeredQueries.filter((row) => Boolean(row.correct)).length / answeredQueries.length
-    : 0;
+    : null;
   const goRate = (macroBlock: string) => {
     const selected = transfer.filter((row) => row.macro_block === macroBlock);
     return selected.length
@@ -213,6 +218,7 @@ export function summarizeTrials(rows: ReducedTrialRow[]) {
   return {
     instrumentalAccuracy,
     queryAccuracy,
+    queryMissed: queries.length - answeredQueries.length,
     approachGoRate: goRate("approach"),
     withdrawalGoRate: goRate("withdrawal")
   };

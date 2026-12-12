@@ -107,9 +107,12 @@ export function runTrial(
     });
 
     if (plan.stage === "instrumental") {
-      const feedback = trial.unit("instrumental_feedback").addStim((snapshot) =>
-        stimBank.get(actionCorrect(snapshot, phase, plan) ? "feedback_correct" : "feedback_wrong")
-      );
+      const feedback = trial.unit("instrumental_feedback").addStim((snapshot) => {
+        const correct = actionCorrect(snapshot, phase, plan);
+        const points = Number(correct ? settings.instrumental_reward : settings.instrumental_punishment);
+        return stimBank.get_and_format(correct ? "feedback_correct" : "feedback_wrong",
+          { points: points >= 0 ? "+" + points : String(points) });
+      });
       context(
         feedback,
         "instrumental_feedback",
@@ -173,15 +176,17 @@ export function runTrial(
   iti.show({ duration: Number(settings.iti_duration), onset_trigger: triggers.iti });
 
   trial.finalize((snapshot, _runtime, helpers) => {
+    helpers.setTrialState("timed_out", plan.trial_kind === "query" && !responseOf(snapshot, "pavlovian_query"));
     if (plan.stage === "instrumental" || plan.stage === "transfer") {
       const phase = plan.stage === "instrumental" ? "instrumental_choice" : "transfer_choice";
       const response = responseOf(snapshot, phase);
       const choice = response ? "go" : "nogo";
       const correct = choice === plan.correct_action;
       helpers.setTrialState("response_key", response ?? "");
-      helpers.setTrialState("response_rt", snapshot.units[phase]?.rt ?? null);
+      helpers.setTrialState("response_rt", response ? snapshot.units[phase]?.rt ?? null : null);
       helpers.setTrialState("choice_action", choice);
       helpers.setTrialState("correct", correct);
+      helpers.setTrialState("response_correct", correct);
       helpers.setTrialState(
         "feedback_points",
         plan.stage === "instrumental"
@@ -195,6 +200,7 @@ export function runTrial(
       helpers.setTrialState("response_rt", null);
       helpers.setTrialState("choice_action", "observe");
       helpers.setTrialState("correct", null);
+      helpers.setTrialState("response_correct", null);
       helpers.setTrialState("feedback_points", Number(plan.cue_value));
     } else {
       const [leftKey, rightKey] = (settings.query_keys as unknown[]).map(String);
@@ -203,9 +209,10 @@ export function runTrial(
       const correctSide =
         Number(plan.query_left_value) > Number(plan.query_right_value) ? "left" : "right";
       helpers.setTrialState("response_key", response ?? "");
-      helpers.setTrialState("response_rt", snapshot.units.pavlovian_query?.rt ?? null);
+      helpers.setTrialState("response_rt", response ? snapshot.units.pavlovian_query?.rt ?? null : null);
       helpers.setTrialState("choice_action", choice);
       helpers.setTrialState("correct", choice ? choice === correctSide : null);
+      helpers.setTrialState("response_correct", choice ? choice === correctSide : null);
       helpers.setTrialState("feedback_points", null);
     }
   });

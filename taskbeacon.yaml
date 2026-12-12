@@ -5,7 +5,7 @@ acquisition: behavior
 variant: html
 cognitive_domain: [associative-learning, reward-processing, motivational-control]
 maturity: draft
-version: {release_tag: v0.1.0}
+version: {release_tag: v0.1.1}
 contracts: {taps: v0.2.0}
 runtime: {profile: web}
 evidence:
